@@ -63,7 +63,7 @@ sliver-ui/
 | Node.js | ≥ 18 | https://nodejs.org |
 | Tauri CLI v2 | latest | `cargo install tauri-cli --version "^2"` |
 | Linux deps | — | `sudo apt install libwebkit2gtk-4.1-dev build-essential libssl-dev libayatana-appindicator3-dev librsvg2-dev` |
-| Sliver | ≥ 1.5 | https://github.com/BishopFoxSecurity/sliver/releases |
+| Sliver | ≥ 1.5 | https://github.com/BishopFox/sliver/releases |
 
 ---
 
