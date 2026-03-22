@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary:    #050607;
+  --bg-secondary:  #0a0b0e;
+  --bg-panel:      #0d0f12;
+  --bg-card:       #111318;
+  --bg-hover:      #161a20;
+  --blood:         #8B0000;
+  --blood-bright:  #C41E3A;
+  --blood-vivid:   #DC143C;
+  --blood-glow:    #FF1744;
+  --blood-dim:     #4A0010;
+  --text-primary:  #F0F0F0;
+  --text-secondary:#9A9DA6;
+  --text-muted:    #5A5D66;
+  --border:        rgba(139,0,0,0.25);
+  --border-bright: rgba(196,30,58,0.5);
+  --border-subtle: rgba(255,255,255,0.06);
+  --green:         #22c55e;
+  --amber:         #F59E0B;
+  --purple:        #a78bfa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+/* Scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.025) 2px,
+    rgba(0,0,0,0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar            { width: 4px; height: 4px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: var(--blood); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover{ background: var(--blood-bright); }
+
+/* XTerm overrides */
+.xterm .xterm-viewport { overflow-y: hidden !important; }
+.xterm-screen { padding: 4px; }
+
+/* Pulse animation */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 6px currentColor; }
+  50%       { opacity: 0.6; transform: scale(0.85); box-shadow: 0 0 12px currentColor; }
+}
+
+/* Glitch on logo */
+@keyframes glitch {
+  0%, 88%, 100% { text-shadow: 0 0 10px rgba(220,20,60,0.5); }
+  90%  { text-shadow: -2px 0 0 rgba(220,20,60,0.9), 2px 0 0 rgba(0,180,255,0.3); }
+  94%  { text-shadow: 2px 0 0 rgba(220,20,60,0.9), -2px 0 0 rgba(0,255,180,0.3); }
+}
+
+/* Slide-in panel */
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Toast enter */
+@keyframes toast-in {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.animate-toast-in { animation: toast-in 0.2s ease forwards; }
