@@ -1,6 +1,6 @@
 # Sliver UI
 
-A full-featured Tauri v2 desktop GUI for the [BishopFox Sliver C2 framework](https://github.com/BishopFoxSecurity/sliver).
+A full-featured Tauri v2 desktop GUI for the [BishopFox Sliver C2 framework](https://github.com/BishopFox/sliver).
 
 > **Made with ❤️ by Perchant**
 
